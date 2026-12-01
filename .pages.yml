@@ -28,7 +28,6 @@ content:
       - name: author
         label: 作者
         type: string
-        required: true
 
       - name: pubDatetime
         label: 发布时间
