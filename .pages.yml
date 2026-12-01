@@ -75,5 +75,5 @@ content:
 
 settings:
   content:
-    merge: true
-    cache: ture
+   merge: true
+  cache: true
