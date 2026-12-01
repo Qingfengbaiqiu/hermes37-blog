@@ -4,6 +4,7 @@
   /* ===== Override default Tailwind Typography styles ===== */
   .app-prose {
     @apply prose;
+    font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
 
     h1,
     h2,

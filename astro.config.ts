@@ -33,8 +33,8 @@ export default defineConfig({
     inlineTocDeprecation(),
   ],
   i18n: {
-    locales: ["en"],
-    defaultLocale: "en",
+    locales: ["zh-CN"],
+    defaultLocale: "zh-CN",
     routing: {
       prefixDefaultLocale: false,
     },
@@ -67,16 +67,27 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   fonts: [
-    {
-      name: "Google Sans Code",
-      cssVariable: "--font-google-sans-code",
-      provider: fontProviders.google(),
-      fallbacks: ["monospace"],
-      weights: [300, 400, 500, 600, 700],
-      styles: ["normal", "italic"],
-      formats: ["woff", "ttf"],
+  {
+    name: "JetBrains Mono",
+    cssVariable: "--font-google-sans-code",
+    provider: fontProviders.local(),
+    fallbacks: ["monospace"],
+    options: {
+      variants: [
+        {
+          src: ["./src/assets/fonts/JetBrainsMono-Regular.ttf"],
+          weight: 400,
+          style: "normal",
+        },
+        {
+          src: ["./src/assets/fonts/JetBrainsMono-Bold.ttf"],
+          weight: 700,
+          style: "normal",
+        },
+      ],
     },
-  ],
+  },
+],
   env: {
     schema: {
       PUBLIC_GOOGLE_SITE_VERIFICATION: envField.string({

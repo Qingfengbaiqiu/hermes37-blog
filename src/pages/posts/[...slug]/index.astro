@@ -138,13 +138,13 @@ const ogImage = ogImageUrl
       <EditPost {hideEditPost} {post} class="max-sm:hidden" />
     </div>
 
-    <div class="post-body mt-8">
+    <div class="post-body mt-8 max-w-4xl">
       <PostToc headings={tocHeadings} />
       <article
         id="article"
         class:list={[
           "w-full",
-          "app-prose max-w-app",
+          "app-prose max-w-full",
           "prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)",
         ]}
       >

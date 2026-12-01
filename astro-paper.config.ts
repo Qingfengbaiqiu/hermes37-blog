@@ -1,17 +1,19 @@
 import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
+  
   site: {
-    url: "https://astro-paper.pages.dev/",
-    title: "AstroPaper",
-    description: "A minimal, responsive and SEO-friendly Astro blog theme.",
-    author: "Sat Naing",
-    profile: "https://satna.ing",
+    url: "https://hermes37.com",
+    title: "Hermes37",
+    description: "数学、哲学、文学、心理与爱",
+    author: "Hermes37",
+    profile: "https://hermes37.com",
     ogImage: "default-og.jpg",
-    lang: "en",
-    timezone: "Asia/Bangkok",
+    lang: "zh-CN",
+    timezone: "Asia/Shanghai",
     dir: "ltr",
   },
+
   posts: {
     perPage: 4,
     perIndex: 4,

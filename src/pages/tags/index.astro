@@ -1,3 +1,4 @@
+
 ---
 import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
@@ -15,6 +16,23 @@ const tags = getUniqueTags(posts);
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
+
+// 四个固定主分类
+const mainCategories = [
+  "mathematics",
+  "computer-science",
+  "humanities",
+  "miscellaneous",
+];
+
+// 将标签分成主分类和细分标签
+const mainTags = tags.filter(({ tag }) =>
+  mainCategories.includes(tag)
+);
+
+const subTags = tags.filter(({ tag }) =>
+  !mainCategories.includes(tag)
+);
 ---
 
 <Layout title={`${t.pages.tagsTitle} | ${config.site.title}`}>
@@ -23,9 +41,71 @@ const t = useTranslations(locale);
   <Breadcrumb />
 
   <Main pageTitle={t.pages.tagsTitle} pageDesc={t.pages.tagsDesc}>
-    <ul class="flex flex-wrap gap-6">
-      {tags.map(({ tag, tagName }) => <Tag {tag} {tagName} />)}
-    </ul>
+    <div class="space-y-10">
+
+      <!-- 主分类 -->
+      
+      <section>
+        <h2 class="mb-5 text-xl font-semibold">
+          主分类
+        </h2>
+
+        <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {mainTags.map(({ tag, tagName }) => {
+            const count = posts.filter(post =>
+              post.data.tags.some(
+                item => item.toLowerCase() === tag.toLowerCase()
+              )
+            ).length;
+
+            return (
+              <li>
+                <a
+                  href={`${locale === config.site.lang ? "" : `/${locale}`}/tags/${tag}/`}
+                  class="border-border bg-card hover:border-accent/60 hover:bg-card/80 flex h-full items-center justify-between rounded-xl border p-5 transition-colors"
+                >
+                  <div>
+                    <h3 class="text-lg font-semibold transition-colors hover:text-accent">
+                      {tagName}
+                    </h3>
+                    <p class="text-muted-foreground mt-2 text-sm">
+                      浏览相关学习与记录
+                    </p>
+                  </div>
+
+                  <span class="text-muted-foreground text-sm">
+                    {count} 篇文章 →
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+
+      <!-- 细分标签 -->
+      <section>
+        <h2 class="mb-5 text-xl font-semibold">
+          细分标签
+        </h2>
+
+        {
+          subTags.length > 0 ? (
+            <ul class="flex flex-wrap gap-x-6 gap-y-4">
+              {subTags.map(({ tag, tagName }) => (
+                <Tag {tag} {tagName} />
+              ))}
+            </ul>
+          ) : (
+            <p class="text-muted-foreground text-sm">
+              暂无细分标签
+            </p>
+          )
+        }
+      </section>
+
+    </div>
   </Main>
 
   <Footer />
