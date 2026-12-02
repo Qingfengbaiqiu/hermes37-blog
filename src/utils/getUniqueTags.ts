@@ -2,6 +2,7 @@ import type { CollectionEntry } from "astro:content";
 
 import { postFilter } from "./postFilter";
 import { slugifyStr } from "./slugify";
+import { getPostTags } from "./getPostTags";
 
 // 博客的四个固定主分类
 const categoryNames: Record<string, string> = {
@@ -29,7 +30,7 @@ type Tag = {
 export function getUniqueTags(posts: CollectionEntry<"posts">[]) {
   const tags: Tag[] = posts
     .filter(postFilter)
-    .flatMap(post => post.data.tags)
+    .flatMap(post => getPostTags(post.data))
     .map(tag => {
       const slug = slugifyStr(tag);
 

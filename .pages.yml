@@ -52,8 +52,19 @@ content:
         type: boolean
         default: true
 
+      - name: category
+        label: 主分类
+        type: select
+        options:
+          values:
+            - { value: mathematics, label: 数学学习 }
+            - { value: computer-science, label: 计算机学习 }
+            - { value: humanities, label: 人文社论 }
+            - { value: miscellaneous, label: 拾枝杂谈 }
+          placeholder: 选择主分类
+
       - name: tags
-        label: 分类与标签
+        label: 细分标签（自由输入）
         type: string
         list: true
 

@@ -14,7 +14,12 @@ const posts = defineCollection({
     title: z.string(),
     featured: z.boolean().optional(),
     draft: z.boolean().optional(),
-    tags: z.array(z.string()).default(["others"]),
+    // Main category (one of the four fixed slugs) — selected in Pages CMS.
+    category: z
+      .enum(["mathematics", "computer-science", "humanities", "miscellaneous"])
+      .optional(),
+    // Free-form subtags. The main category is stored separately in `category`.
+    tags: z.array(z.string()).default([]),
     // A public URL/path (e.g. "/uploads/cover.jpg" from Pages CMS). String
     // only — do not use Astro's image() here, or public paths fail the build.
     ogImage: z.string().optional(),

@@ -5,6 +5,7 @@ import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
 import Tag from "@/components/Tag.astro";
 import { getUniqueTags } from "@/utils/getUniqueTags";
+import { getPostTags } from "@/utils/getPostTags";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -42,7 +43,7 @@ const subTags = tags.filter(({ tag }) => !mainCategories.includes(tag));
           {
             mainTags.map(({ tag, tagName }) => {
               const count = posts.filter(post =>
-                post.data.tags.some(
+                getPostTags(post.data).some(
                   item => item.toLowerCase() === tag.toLowerCase()
                 )
               ).length;

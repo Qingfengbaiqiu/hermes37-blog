@@ -6,6 +6,7 @@ import config from "@/config";
 import Tag from "@/components/Tag.astro";
 import TocList from "@/pages/posts/[...slug]/_components/TocList.astro";
 import { getUniqueTags } from "@/utils/getUniqueTags";
+import { getPostTags } from "@/utils/getPostTags";
 import { buildTocTree, hasToc } from "@/utils/buildTocTree";
 import { getAssetPath } from "@/utils/withBase";
 
@@ -66,7 +67,7 @@ const avatarUrl = getAssetPath("avatar.jpg");
         <ul class="space-y-1">
           {mainTags.map(({ tag, tagName }) => {
             const count = posts.filter(post =>
-              post.data.tags.some(
+              getPostTags(post.data).some(
                 item => item.toLowerCase() === tag.toLowerCase()
               )
             ).length;

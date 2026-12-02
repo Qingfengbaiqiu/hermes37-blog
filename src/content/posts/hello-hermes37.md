@@ -4,8 +4,8 @@ pubDatetime: 2026-12-01T00:00:00Z
 title: 我的第一篇博客
 featured: true
 draft: false
-tags:
-  - computer-science
+category: computer-science
+tags: []
 description: 这是我的第一篇博客，用于测试博客分类系统。
 ---
 
