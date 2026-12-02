@@ -9,6 +9,8 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
 import rehypeCallouts from "rehype-callouts";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 import {
   transformerNotationDiff,
   transformerNotationHighlight,
@@ -44,11 +46,13 @@ export default defineConfig({
     // stay in package.json so a customised config importing them still builds,
     // and are removed in v8.
     processor: unified({
+      remarkPlugins: [remarkMath],
       rehypePlugins: [
         rehypeHeadingIds,
         rehypeInlineToc,
         rehypeCallouts,
         rehypeTableWrapper,
+        rehypeKatex,
       ],
     }),
     shikiConfig: {
@@ -67,27 +71,27 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   fonts: [
-  {
-    name: "JetBrains Mono",
-    cssVariable: "--font-google-sans-code",
-    provider: fontProviders.local(),
-    fallbacks: ["monospace"],
-    options: {
-      variants: [
-        {
-          src: ["./src/assets/fonts/JetBrainsMono-Regular.ttf"],
-          weight: 400,
-          style: "normal",
-        },
-        {
-          src: ["./src/assets/fonts/JetBrainsMono-Bold.ttf"],
-          weight: 700,
-          style: "normal",
-        },
-      ],
+    {
+      name: "JetBrains Mono",
+      cssVariable: "--font-google-sans-code",
+      provider: fontProviders.local(),
+      fallbacks: ["monospace"],
+      options: {
+        variants: [
+          {
+            src: ["./src/assets/fonts/JetBrainsMono-Regular.ttf"],
+            weight: 400,
+            style: "normal",
+          },
+          {
+            src: ["./src/assets/fonts/JetBrainsMono-Bold.ttf"],
+            weight: 700,
+            style: "normal",
+          },
+        ],
+      },
     },
-  },
-],
+  ],
   env: {
     schema: {
       PUBLIC_GOOGLE_SITE_VERIFICATION: envField.string({

@@ -62,6 +62,10 @@ content:
         type: text
         required: true
 
+      - name: ogImage
+        label: 封面图（留空则使用默认封面）
+        type: image
+
       - name: body
         label: 文章正文
         type: rich-text

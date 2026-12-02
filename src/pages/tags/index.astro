@@ -1,11 +1,8 @@
-
 ---
 import { getCollection } from "astro:content";
-import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header.astro";
+import SiteLayout from "@/layouts/SiteLayout.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
-import Footer from "@/components/Footer.astro";
 import Tag from "@/components/Tag.astro";
 import { getUniqueTags } from "@/utils/getUniqueTags";
 import { useTranslations } from "@/i18n";
@@ -26,69 +23,59 @@ const mainCategories = [
 ];
 
 // 将标签分成主分类和细分标签
-const mainTags = tags.filter(({ tag }) =>
-  mainCategories.includes(tag)
-);
+const mainTags = tags.filter(({ tag }) => mainCategories.includes(tag));
 
-const subTags = tags.filter(({ tag }) =>
-  !mainCategories.includes(tag)
-);
+const subTags = tags.filter(({ tag }) => !mainCategories.includes(tag));
 ---
 
-<Layout title={`${t.pages.tagsTitle} | ${config.site.title}`}>
-  <Header />
-
+<SiteLayout title={`${t.pages.tagsTitle} | ${config.site.title}`}>
   <Breadcrumb />
 
   <Main pageTitle={t.pages.tagsTitle} pageDesc={t.pages.tagsDesc}>
     <div class="space-y-10">
-
       <!-- 主分类 -->
-      
+
       <section>
-        <h2 class="mb-5 text-xl font-semibold">
-          主分类
-        </h2>
+        <h2 class="mb-5 text-xl font-semibold">主分类</h2>
 
         <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {mainTags.map(({ tag, tagName }) => {
-            const count = posts.filter(post =>
-              post.data.tags.some(
-                item => item.toLowerCase() === tag.toLowerCase()
-              )
-            ).length;
+          {
+            mainTags.map(({ tag, tagName }) => {
+              const count = posts.filter(post =>
+                post.data.tags.some(
+                  item => item.toLowerCase() === tag.toLowerCase()
+                )
+              ).length;
 
-            return (
-              <li>
-                <a
-                  href={`${locale === config.site.lang ? "" : `/${locale}`}/tags/${tag}/`}
-                  class="border-border bg-card hover:border-accent/60 hover:bg-card/80 flex h-full items-center justify-between rounded-xl border p-5 transition-colors"
-                >
-                  <div>
-                    <h3 class="text-lg font-semibold transition-colors hover:text-accent">
-                      {tagName}
-                    </h3>
-                    <p class="text-muted-foreground mt-2 text-sm">
-                      浏览相关学习与记录
-                    </p>
-                  </div>
+              return (
+                <li>
+                  <a
+                    href={`${locale === config.site.lang ? "" : `/${locale}`}/tags/${tag}/`}
+                    class="border-border bg-card hover:border-accent/60 hover:bg-card/80 flex h-full items-center justify-between rounded-xl border p-5 transition-colors"
+                  >
+                    <div>
+                      <h3 class="hover:text-accent text-lg font-semibold transition-colors">
+                        {tagName}
+                      </h3>
+                      <p class="text-muted-foreground mt-2 text-sm">
+                        浏览相关学习与记录
+                      </p>
+                    </div>
 
-                  <span class="text-muted-foreground text-sm">
-                    {count} 篇文章 →
-                  </span>
-                </a>
-              </li>
-            );
-          })}
+                    <span class="text-muted-foreground text-sm">
+                      {count} 篇文章 →
+                    </span>
+                  </a>
+                </li>
+              );
+            })
+          }
         </ul>
       </section>
 
-
       <!-- 细分标签 -->
       <section>
-        <h2 class="mb-5 text-xl font-semibold">
-          细分标签
-        </h2>
+        <h2 class="mb-5 text-xl font-semibold">细分标签</h2>
 
         {
           subTags.length > 0 ? (
@@ -98,15 +85,10 @@ const subTags = tags.filter(({ tag }) =>
               ))}
             </ul>
           ) : (
-            <p class="text-muted-foreground text-sm">
-              暂无细分标签
-            </p>
+            <p class="text-muted-foreground text-sm">暂无细分标签</p>
           )
         }
       </section>
-
     </div>
   </Main>
-
-  <Footer />
-</Layout>
+</SiteLayout>

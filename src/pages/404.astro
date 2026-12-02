@@ -1,7 +1,5 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header.astro";
-import Footer from "@/components/Footer.astro";
+import SiteLayout from "@/layouts/SiteLayout.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { useTranslations } from "@/i18n";
@@ -11,13 +9,8 @@ const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
 ---
 
-<Layout title={`${t.notFound.title} | ${config.site.title}`}>
-  <Header />
-
-  <main
-    id="main-content"
-    class="app-layout my-1 flex flex-1 items-center justify-center"
-  >
+<SiteLayout title={`${t.notFound.title} | ${config.site.title}`}>
+  <main id="main-content" class="flex flex-1 items-center justify-center">
     <div class="mb-14 flex flex-col items-center justify-center">
       <h1 class="text-accent text-9xl font-bold">404</h1>
       <span aria-hidden="true"> ¯\_(ツ)_/¯ </span>
@@ -30,6 +23,4 @@ const t = useTranslations(locale);
       </LinkButton>
     </div>
   </main>
-
-  <Footer />
-</Layout>
+</SiteLayout>

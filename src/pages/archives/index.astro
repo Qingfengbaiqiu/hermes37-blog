@@ -4,11 +4,9 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
-import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header.astro";
+import SiteLayout from "@/layouts/SiteLayout.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
-import Footer from "@/components/Footer.astro";
 import Card from "@/components/Card.astro";
 import { postFilter } from "@/utils/postFilter";
 import { resolveTimezone } from "@/utils/resolveTimezone";
@@ -41,9 +39,7 @@ const publishDate = (post: CollectionEntry<"posts">) =>
   );
 ---
 
-<Layout title={`${t.pages.archivesTitle} | ${config.site.title}`}>
-  <Header />
-
+<SiteLayout title={`${t.pages.archivesTitle} | ${config.site.title}`}>
   <Breadcrumb />
 
   <Main pageTitle={t.pages.archivesTitle} pageDesc={t.pages.archivesDesc}>
@@ -98,6 +94,4 @@ const publishDate = (post: CollectionEntry<"posts">) =>
         ))
     }
   </Main>
-
-  <Footer />
-</Layout>
+</SiteLayout>

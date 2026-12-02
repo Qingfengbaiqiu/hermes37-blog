@@ -2,6 +2,7 @@
 @import "./theme.css";
 @import "./typography.css";
 @import "rehype-callouts/theme/obsidian";
+@import "katex/dist/katex.min.css";
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
@@ -32,6 +33,21 @@
 
 @utility active-nav {
   @apply underline decoration-wavy decoration-2 underline-offset-8;
+}
+
+/* Fuwari-style two-column shell: wider than app-layout to fit a sidebar. */
+@utility site-shell {
+  @apply mx-auto w-full max-w-7xl px-4;
+}
+
+/* Legacy classes from older AstroPaper versions — define them properly so
+   they are no longer silently ignored by Tailwind v4. */
+@utility bg-card {
+  @apply bg-background;
+}
+
+@utility focus-outline {
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dashed;
 }
 
 :target {

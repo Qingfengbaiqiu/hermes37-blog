@@ -28,14 +28,10 @@ export const GET: APIRoute = async ({ props }) => {
     return new Response(null, { status: 404, statusText: "Not found" });
   }
 
-  const [regularData, boldData] = await Promise.all([
-    readFile(
-      resolve(process.cwd(), "src/assets/fonts/JetBrainsMono-Regular.ttf")
-    ),
-    readFile(
-      resolve(process.cwd(), "src/assets/fonts/JetBrainsMono-Bold.ttf")
-    ),
-  ]);
+  // Songti subset includes ASCII + common Chinese, so CJK titles render correctly.
+  const fontData = await readFile(
+    resolve(process.cwd(), "src/assets/fonts/SongtiSC-subset.ttf")
+  );
 
   const svg = await satori(
     {
@@ -164,14 +160,14 @@ export const GET: APIRoute = async ({ props }) => {
       embedFont: true,
       fonts: [
         {
-          name: "JetBrains Mono",
-          data: regularData,
+          name: "Songti SC",
+          data: fontData,
           weight: 400,
           style: "normal",
         },
         {
-          name: "JetBrains Mono",
-          data: boldData,
+          name: "Songti SC",
+          data: fontData,
           weight: 700,
           style: "normal",
         },

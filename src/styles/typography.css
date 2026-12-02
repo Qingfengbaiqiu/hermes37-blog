@@ -117,6 +117,19 @@
     pre {
       @apply focus-visible:outline-accent focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-dashed;
     }
+
+    /* KaTeX math follows the theme text colour in both light and moon modes. */
+    .katex,
+    .katex-display {
+      color: var(--color-foreground);
+    }
+    .katex-display {
+      /* KaTeX's tall glyphs (∫, Σ, fractions) extend above/below the box.
+         Keep horizontal scrolling for wide equations, but never clip
+         vertically — add breathing room instead. */
+      @apply my-4 overflow-x-auto py-3;
+      overflow-y: visible;
+    }
   }
 
   /* ===== Code Blocks & Syntax Highlighting ===== */

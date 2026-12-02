@@ -11,6 +11,16 @@ const categoryNames: Record<string, string> = {
   miscellaneous: "拾枝杂谈",
 };
 
+/**
+ * Resolve a tag's Chinese display name from its raw value or slug.
+ * Whitelisted category slugs map to their Chinese names; anything else
+ * falls back to the raw tag text.
+ */
+export function getTagDisplayName(tag: string): string {
+  const slug = slugifyStr(tag);
+  return categoryNames[slug] ?? tag;
+}
+
 type Tag = {
   tag: string;
   tagName: string;

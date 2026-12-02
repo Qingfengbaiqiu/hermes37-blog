@@ -1,5 +1,6 @@
 ---
-import Layout from "./Layout.astro";
+import type { MarkdownHeading } from "astro";
+import SiteLayout from "./SiteLayout.astro";
 import config from "@/config";
 
 type Props = {
@@ -9,12 +10,26 @@ type Props = {
   canonicalURL?: string;
   pubDatetime?: Date;
   modDatetime?: Date | null;
+  bannerTitle?: string;
+  bannerSubtitle?: string;
+  sidebarDescription?: string;
+  headings?: MarkdownHeading[];
 };
 
 const { site } = config;
 
-const { title, description, ogImage, canonicalURL, pubDatetime, modDatetime } =
-  Astro.props;
+const {
+  title,
+  description,
+  ogImage,
+  canonicalURL,
+  pubDatetime,
+  modDatetime,
+  bannerTitle,
+  bannerSubtitle,
+  sidebarDescription,
+  headings,
+} = Astro.props;
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -40,7 +55,16 @@ const structuredDataJson = JSON.stringify(structuredData).replace(
 );
 ---
 
-<Layout {title} {description} {ogImage} {canonicalURL}>
+<SiteLayout
+  {title}
+  {description}
+  {ogImage}
+  {canonicalURL}
+  {bannerTitle}
+  {bannerSubtitle}
+  {sidebarDescription}
+  {headings}
+>
   <Fragment slot="head">
     <!-- Override og:type for article pages -->
     <meta property="og:type" content="article" />
@@ -70,4 +94,4 @@ const structuredDataJson = JSON.stringify(structuredData).replace(
   </Fragment>
 
   <slot />
-</Layout>
+</SiteLayout>

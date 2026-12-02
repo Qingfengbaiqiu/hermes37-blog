@@ -1,0 +1,45 @@
+---
+import config from "@/config";
+import { getAssetPath } from "@/utils/withBase";
+
+type Props = {
+  title?: string;
+  subtitle?: string;
+  /** Use h1 only on the homepage; other pages keep their own h1 in the content. */
+  as?: "h1" | "p";
+};
+
+const { site } = config;
+const {
+  title = site.title,
+  subtitle = site.description,
+  as: Heading = "p",
+} = Astro.props;
+
+const bannerUrl = getAssetPath("banner.jpg");
+---
+
+<div
+  class="relative isolate h-40 w-full overflow-hidden sm:h-56 lg:h-64"
+  role="img"
+  aria-label={subtitle ? `${title} — ${subtitle}` : title}
+  style={`background-image: linear-gradient(to bottom, rgb(0 0 0 / 0.10), rgb(0 0 0 / 0.45)), url('${bannerUrl}'); background-size: cover; background-position: center 20%;`}
+>
+  <div class="site-shell flex h-full items-end pb-6 sm:pb-8">
+    <div class="max-w-2xl text-white drop-shadow-md">
+      <p class="text-xs font-semibold tracking-[0.25em] uppercase opacity-80">
+        Personal Blog
+      </p>
+      <Heading
+        class="mt-1 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
+      >
+        {title}
+      </Heading>
+      {
+        subtitle && (
+          <p class="mt-2 text-sm opacity-90 sm:text-base">{subtitle}</p>
+        )
+      }
+    </div>
+  </div>
+</div>

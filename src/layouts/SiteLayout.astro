@@ -1,0 +1,55 @@
+---
+import type { MarkdownHeading } from "astro";
+import Layout from "./Layout.astro";
+import Banner from "@/components/Banner.astro";
+import Header from "@/components/Header.astro";
+import Sidebar from "@/components/Sidebar.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+
+type Props = {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  canonicalURL?: string;
+  bannerTitle?: string;
+  bannerSubtitle?: string;
+  sidebarDescription?: string;
+  headings?: MarkdownHeading[];
+  bannerAs?: "h1" | "p";
+};
+
+const { site } = config;
+const {
+  title = site.title,
+  description = site.description,
+  ogImage,
+  canonicalURL,
+  bannerTitle,
+  bannerSubtitle,
+  sidebarDescription,
+  headings,
+  bannerAs = "p",
+} = Astro.props;
+---
+
+<Layout {title} {description} {ogImage} {canonicalURL}>
+  <Fragment slot="head">
+    <slot name="head" />
+  </Fragment>
+
+  <!-- Banner sits at the very top; header follows below it (no overlap). -->
+  <Banner title={bannerTitle} subtitle={bannerSubtitle} as={bannerAs} />
+  <Header />
+
+  <div
+    class="site-shell grid grid-cols-1 gap-8 py-8 lg:grid-cols-[15rem_minmax(0,1fr)]"
+  >
+    <Sidebar description={sidebarDescription} headings={headings} />
+    <div class="min-w-0">
+      <slot />
+    </div>
+  </div>
+
+  <Footer />
+</Layout>

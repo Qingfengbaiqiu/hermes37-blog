@@ -1,0 +1,145 @@
+---
+import type { MarkdownHeading } from "astro";
+import { getCollection } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import config from "@/config";
+import Tag from "@/components/Tag.astro";
+import TocList from "@/pages/posts/[...slug]/_components/TocList.astro";
+import { getUniqueTags } from "@/utils/getUniqueTags";
+import { buildTocTree, hasToc } from "@/utils/buildTocTree";
+import { getAssetPath } from "@/utils/withBase";
+
+type Props = {
+  description?: string;
+  headings?: MarkdownHeading[];
+};
+
+const { site } = config;
+const { description = site.description, headings = [] } = Astro.props;
+const locale = Astro.currentLocale ?? site.lang;
+
+const posts = await getCollection("posts", ({ data }) => !data.draft);
+const tags = getUniqueTags(posts);
+
+// 与 tags/index.astro 保持一致：四个固定主分类，复用现有 tags 数据白名单
+const mainCategories = [
+  "mathematics",
+  "computer-science",
+  "humanities",
+  "miscellaneous",
+];
+const mainTags = tags.filter(({ tag }) => mainCategories.includes(tag));
+const subTags = tags.filter(({ tag }) => !mainCategories.includes(tag));
+
+const tocItems = buildTocTree(headings);
+const showToc = hasToc(headings);
+const avatarUrl = getAssetPath("avatar.jpg");
+---
+
+<aside
+  data-pagefind-ignore
+  class="text-sm lg:sticky lg:top-8 lg:self-start"
+  aria-label="个人信息"
+>
+  <div
+    class="border-border bg-background rounded-2xl border p-6 text-center shadow-sm"
+  >
+    <img
+      src={avatarUrl}
+      alt={`${site.title} 的头像`}
+      width="96"
+      height="96"
+      loading="lazy"
+      class="border-border mx-auto size-24 rounded-full border-2 object-cover shadow-md"
+    />
+
+    <h2 class="mt-4 text-xl font-bold">{site.title}</h2>
+    <p class="text-muted-foreground mt-2 leading-relaxed">{description}</p>
+
+    <hr class="border-border my-4" />
+
+    <h3 class="mb-3 text-xs font-semibold tracking-wider uppercase opacity-70">
+      文章分类
+    </h3>
+    {
+      mainTags.length > 0 ? (
+        <ul class="space-y-1">
+          {mainTags.map(({ tag, tagName }) => {
+            const count = posts.filter(post =>
+              post.data.tags.some(
+                item => item.toLowerCase() === tag.toLowerCase()
+              )
+            ).length;
+            return (
+              <li>
+                <a
+                  href={getRelativeLocaleUrl(locale, `tags/${tag}/`)}
+                  class="hover:text-accent hover:bg-muted/60 flex items-center justify-between rounded-lg px-2 py-1.5 transition-colors"
+                >
+                  <span>{tagName}</span>
+                  <span class="text-muted-foreground text-xs">{count}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p class="text-muted-foreground text-xs">暂无分类</p>
+      )
+    }
+
+    <h3
+      class="mt-4 mb-3 text-xs font-semibold tracking-wider uppercase opacity-70"
+    >
+      标签
+    </h3>
+    {
+      subTags.length > 0 ? (
+        <ul class="flex flex-wrap justify-center gap-x-4 gap-y-2">
+          {subTags.map(({ tag, tagName }) => (
+            <Tag {tag} {tagName} size="sm" />
+          ))}
+        </ul>
+      ) : (
+        <p class="text-muted-foreground text-xs">暂无标签</p>
+      )
+    }
+  </div>
+
+  {
+    showToc && (
+      <nav
+        class="border-border mt-4 rounded-2xl border p-5"
+        aria-label="目录"
+        data-pagefind-ignore
+        data-toc-nav
+      >
+        <h3 class="mb-3 text-xs font-semibold tracking-wider uppercase opacity-70">
+          目录
+        </h3>
+        <div class="toc-sidebar text-sm">
+          <TocList items={tocItems} />
+        </div>
+      </nav>
+    )
+  }
+</aside>
+
+<style is:global>
+  .toc-sidebar ol {
+    list-style: none;
+    margin: 0;
+    padding-inline-start: 0.75rem;
+  }
+  .toc-sidebar li {
+    margin-block: 0.25rem;
+  }
+  .toc-sidebar a {
+    color: var(--color-muted-foreground);
+    transition: color 0.2s ease;
+  }
+  .toc-sidebar a:hover,
+  .toc-sidebar a[aria-current="true"] {
+    color: var(--color-accent);
+  }
+</style>

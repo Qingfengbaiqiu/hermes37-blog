@@ -7,7 +7,11 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --font-app: var(--font-google-sans-code);
+  --color-card: var(--background);
+  /* Latin/numbers use JetBrains Mono; Chinese falls back to a Songti serif. */
+  --font-app:
+    var(--font-google-sans-code), "Songti SC", "STSong", "SimSun",
+    "Noto Serif CJK SC", serif;
 }
 
 /* Light theme values */
@@ -22,13 +26,14 @@
   --border: #ece9e9;
 }
 
-/* Dark theme values */
+/* Dark ("moon") theme — pale yellow sampled from the character's dress in the
+   banner image, with dark text and warm olive accents for readability. */
 [data-theme="dark"] {
-  --background: #212737;
-  --foreground: #eaedf3;
-  --accent: #ff6b01;
+  --background: #e7e5d9;
+  --foreground: #2b2b26;
+  --accent: #8a7a45;
   --accent-foreground: #ffffff;
-  --muted: #343f60;
-  --muted-foreground: #afb9ca;
-  --border: #ab4b08;
+  --muted: #d8d5c4;
+  --muted-foreground: #6b6650;
+  --border: #c7c3ae;
 }

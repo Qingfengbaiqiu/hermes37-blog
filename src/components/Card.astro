@@ -1,7 +1,7 @@
-
 ---
 import type { CollectionEntry } from "astro:content";
 import { getPostUrl } from "@/utils/getPostPaths";
+import { getAssetPath } from "@/utils/withBase";
 import { toTransitionName } from "@/utils/toTransitionName";
 import Datetime from "./Datetime.astro";
 
@@ -13,6 +13,19 @@ const { variant = "h2", id, data, filePath } = Astro.props;
 
 const { title, description, ...props } = data;
 const postUrl = getPostUrl(id, filePath, Astro.currentLocale);
+
+// Normalize a cover path so both "/uploads/x.jpg" (Pages CMS) and
+// "uploads/x.jpg" resolve correctly, while leaving absolute URLs untouched.
+const resolvePublic = (path?: string): string | undefined => {
+  if (!path) return undefined;
+  if (/^https?:\/\//.test(path)) return path;
+  return getAssetPath(path);
+};
+
+// Own cover image if supplied, else the shared default cover.
+const realCover = resolvePublic(data.ogImage);
+const coverUrl = realCover ?? getAssetPath("default-cover.jpg");
+const listBgUrl = coverUrl;
 ---
 
 {
@@ -22,6 +35,16 @@ const postUrl = getPostUrl(id, filePath, Astro.currentLocale);
         href={postUrl}
         class="border-border bg-card hover:border-accent/50 focus-visible:border-accent flex h-full flex-col rounded-xl border p-5 transition-colors"
       >
+        {coverUrl && (
+          <div class="border-border bg-muted mb-4 aspect-video w-full overflow-hidden rounded-lg border">
+            <img
+              src={coverUrl}
+              alt={`${title} 的封面`}
+              loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
+        )}
         <div class="mb-3 flex items-center justify-between">
           <span class="text-accent text-xs font-semibold tracking-wide">
             FEATURED
@@ -33,7 +56,7 @@ const postUrl = getPostUrl(id, filePath, Astro.currentLocale);
 
         <h3
           transition:name={toTransitionName(id)}
-          class="mb-3 text-lg font-semibold leading-snug group-hover:text-accent"
+          class="group-hover:text-accent mb-3 text-lg leading-snug font-semibold"
         >
           {title}
         </h3>
@@ -51,24 +74,43 @@ const postUrl = getPostUrl(id, filePath, Astro.currentLocale);
     <li class="my-6">
       <a
         href={postUrl}
-        class:list={[
-          "text-accent inline-block text-lg font-medium",
-          "decoration-dashed underline-offset-4 hover:underline",
-          "focus-visible:no-underline focus-visible:underline-offset-0",
-        ]}
+        class="group border-border relative block min-h-36 w-full overflow-hidden rounded-xl border"
       >
-        <div>
-          {
-            variant === "h2" ? (
-              <h2 transition:name={toTransitionName(id)}>{title}</h2>
+        <img
+          src={listBgUrl}
+          alt={`${title} 的封面`}
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+        />
+        <div
+          class="absolute inset-0"
+          style="background-image: linear-gradient(to right, rgba(0,0,0,0.78), rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.25));"
+          aria-hidden="true"
+        />
+        <div class="relative z-10 flex flex-col justify-center p-5 sm:p-6">
+          <div>
+            {variant === "h2" ? (
+              <h2
+                transition:name={toTransitionName(id)}
+                class="text-lg font-semibold text-white drop-shadow-md sm:text-xl"
+              >
+                {title}
+              </h2>
             ) : (
-              <h3 transition:name={toTransitionName(id)}>{title}</h3>
-            )
-          }
+              <h3
+                transition:name={toTransitionName(id)}
+                class="text-lg font-semibold text-white drop-shadow-md sm:text-xl"
+              >
+                {title}
+              </h3>
+            )}
+          </div>
+          <Datetime {...props} tone="inverse" />
+          <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-white/85">
+            {description}
+          </p>
         </div>
       </a>
-      <Datetime {...props} />
-      <p>{description}</p>
     </li>
   )
 }
