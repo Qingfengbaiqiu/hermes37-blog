@@ -59,6 +59,11 @@
     "SimSun", "Noto Serif CJK SC", serif;
 }
 
+/* Full Songti serif (Chinese AND Latin/digits all serif). */
+@utility font-songti {
+  font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+}
+
 :target {
   scroll-margin-block: 1rem;
 }
