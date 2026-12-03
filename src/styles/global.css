@@ -50,6 +50,15 @@
   @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dashed;
 }
 
+/* Render digits in Songti (same as Chinese) for selected elements only —
+   e.g. post date, word count, reading time. Other digits stay JetBrains Mono.
+   The "Songti Digits" face is scoped to U+0030-0039, so letters are unaffected. */
+@utility font-songti-nums {
+  font-family:
+    "Songti Digits", var(--font-google-sans-code), "Songti SC", "STSong",
+    "SimSun", "Noto Serif CJK SC", serif;
+}
+
 :target {
   scroll-margin-block: 1rem;
 }
