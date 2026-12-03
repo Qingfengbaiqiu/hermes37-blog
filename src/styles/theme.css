@@ -1,3 +1,14 @@
+/* Digits render in Songti (same as Chinese), limited to 0-9 via unicode-range.
+   Latin letters skip this face and continue to JetBrains Mono. */
+@font-face {
+  font-family: "Songti Digits";
+  src: url("/fonts/songti-digits.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+
 /* Register design tokens for Tailwind v4 */
 @theme inline {
   --color-background: var(--background);
@@ -8,10 +19,10 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-card: var(--background);
-  /* Latin/numbers use JetBrains Mono; Chinese falls back to a Songti serif. */
+  /* Digits → Songti; Latin letters → JetBrains Mono; Chinese → Songti. */
   --font-app:
-    var(--font-google-sans-code), "Songti SC", "STSong", "SimSun",
-    "Noto Serif CJK SC", serif;
+    "Songti Digits", var(--font-google-sans-code), "Songti SC", "STSong",
+    "SimSun", "Noto Serif CJK SC", serif;
 }
 
 /* Light theme values */
