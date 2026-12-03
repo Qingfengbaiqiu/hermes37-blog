@@ -77,6 +77,21 @@ const {
 
 const postTags = getPostTags(post.data);
 
+// Rough word count + reading time. Counts CJK characters + Latin words, and
+// strips fenced/inline code, images and markdown syntax for a fairer estimate.
+const bodyText = (post.body ?? "")
+  .replace(/```[\s\S]*?```/g, " ")
+  .replace(/`[^`]*`/g, " ")
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+  .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+  .replace(/[#>*_~`-]/g, " ");
+const cjkCount = (bodyText.match(/[\u4e00-\u9fff]/g) ?? []).length;
+const wordCount =
+  cjkCount +
+  (bodyText.replace(/[\u4e00-\u9fff]/g, " ").match(/[A-Za-z0-9]+/g) ?? [])
+    .length;
+const readingMinutes = Math.max(1, Math.ceil(wordCount / 400));
+
 const { Content, headings } = await render(post);
 const tocHeadings = config.features.toc && !hideToc ? headings : [];
 
@@ -120,8 +135,12 @@ const ogImage = ogImageUrl
       {title}
     </h1>
 
-    <div class="my-2 flex items-center gap-2">
+    <div class="my-2 flex flex-wrap items-center gap-2">
       <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" />
+      <span aria-hidden="true" class="text-muted-foreground">|</span>
+      <span class="text-muted-foreground text-sm sm:text-base">
+        {wordCount} 字 · 约 {readingMinutes} 分钟阅读
+      </span>
       <span
         aria-hidden="true"
         class:list={[
