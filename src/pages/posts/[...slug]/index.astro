@@ -66,6 +66,7 @@ const locale = Astro.currentLocale ?? config.site.lang;
 const {
   title,
   description,
+  author,
   ogImage: initOgImage,
   canonicalURL,
   pubDatetime,
@@ -136,6 +137,10 @@ const ogImage = ogImageUrl
     </h1>
 
     <div class="my-2 flex flex-wrap items-center gap-2">
+      <span class="text-muted-foreground text-sm sm:text-base"
+        >作者：{author}</span
+      >
+      <span aria-hidden="true" class="text-muted-foreground">|</span>
       <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" />
       <span aria-hidden="true" class="text-muted-foreground">|</span>
       <span class="text-muted-foreground font-songti-nums text-sm sm:text-base">
